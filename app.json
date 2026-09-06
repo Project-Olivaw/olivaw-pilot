@@ -1,0 +1,62 @@
+{
+  "expo": {
+    "name": "Olivaw Pilot",
+    "slug": "olivaw-pilot",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "olivawpilot",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#14100C",
+    "primaryColor": "#E8843A",
+    "newArchEnabled": true,
+    "ios": {
+      "bundleIdentifier": "com.projectolivaw.pilot",
+      "supportsTablet": true,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleDisplayName": "Olivaw Pilot",
+        "LSApplicationCategoryType": "public.app-category.utilities"
+      }
+    },
+    "android": {
+      "package": "com.projectolivaw.pilot",
+      "adaptiveIcon": {
+        "backgroundColor": "#14100C",
+        "foregroundImage": "./assets/images/adaptive-icon.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.BLUETOOTH",
+        "android.permission.BLUETOOTH_ADMIN",
+        "android.permission.BLUETOOTH_CONNECT",
+        "android.permission.BLUETOOTH_SCAN",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#14100C",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 120
+        }
+      ],
+      [
+        "react-native-ble-plx",
+        {
+          "isBackgroundEnabled": false,
+          "modes": ["central"],
+          "bluetoothAlwaysPermission": "Olivaw Pilot uses Bluetooth to drive your car and read its battery."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}

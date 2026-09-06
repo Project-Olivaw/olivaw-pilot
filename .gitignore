@@ -1,0 +1,15 @@
+node_modules/
+.expo/
+dist/
+web-build/
+# Build output — never edit, never commit (expo prebuild regenerates them).
+ios/
+android/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+.DS_Store
+expo-env.d.ts
