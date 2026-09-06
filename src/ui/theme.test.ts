@@ -9,13 +9,14 @@ function pairings(t: Theme): [string, string, string, number][] {
     ['text on bg', c.text, c.bg, 4.5],
     ['text on surface', c.text, c.surface, 4.5],
     ['textMuted on surface', c.textMuted, c.surface, 4.5],
-    ['textFaint on surface (labels)', c.textFaint, c.surface, 3],
+    ['textFaint on surface', c.textFaint, c.surface, 3],
     ['accentInk on accent', c.accentInk, c.accent, 4.5],
+    ['accentText on accentSoft', c.accentText, c.accentSoft, 4.5],
     ['accent on bg', c.accent, c.bg, 3],
-    ['good on bg', c.good, c.bg, 3],
-    ['warn on bg', c.warn, c.bg, 3],
-    ['bad on bg', c.bad, c.bg, 3],
-    ['textInverse on accent', c.textInverse, c.accent, 3],
+    ['good on goodSoft', c.good, c.goodSoft, 4.5],
+    ['warn on warnSoft', c.warn, c.warnSoft, 4.5],
+    ['bad on badSoft', c.bad, c.badSoft, 4.5],
+    ['textInverse on text (primary button)', c.textInverse, c.text, 4.5],
   ];
 }
 

@@ -13,15 +13,10 @@ export type TextProps = RNTextProps & {
 
 export function Text({ variant = 'body', color = 'text', align, style, ...rest }: TextProps) {
   const t = useTheme();
-  return (
-    <RNText
-      {...rest}
-      style={[t.typography[variant], { color: t.colors[color], textAlign: align }, style]}
-    />
-  );
+  return <RNText {...rest} style={[t.typography[variant], { color: t.colors[color], textAlign: align }, style]} />;
 }
 
-/** Small uppercase tracking label. */
+/** A quiet 12px label (normal case, muted). */
 export function Label(props: Omit<TextProps, 'variant'>) {
-  return <Text variant="label" color="textFaint" {...props} style={[{ textTransform: 'uppercase' }, props.style]} />;
+  return <Text variant="label" color="textFaint" {...props} />;
 }

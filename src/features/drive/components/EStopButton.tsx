@@ -1,3 +1,4 @@
+import { Octagon, Play } from 'phosphor-react-native';
 import { Pressable, View } from 'react-native';
 
 import { impactHeavy } from '@/lib/haptics';
@@ -15,29 +16,14 @@ export function EStopButton({ latched, onPress }: { latched: boolean; onPress: (
         impactHeavy();
         onPress();
       }}
-      style={({ pressed }) => ({ transform: [{ scale: pressed ? 0.94 : 1 }] })}
+      style={({ pressed }) => ({ alignItems: 'center', gap: 6, transform: [{ scale: pressed ? 0.95 : 1 }] })}
     >
-      <View
-        style={{
-          width: t.sizes.estop,
-          height: t.sizes.estop,
-          borderRadius: t.sizes.estop / 2,
-          backgroundColor: bg,
-          alignItems: 'center',
-          justifyContent: 'center',
-          borderWidth: 4,
-          borderColor: t.colors.surface,
-          shadowColor: bg,
-          shadowOpacity: 0.6,
-          shadowRadius: 18,
-          shadowOffset: { width: 0, height: 0 },
-          elevation: 8,
-        }}
-      >
-        <Text variant="label" style={{ color: t.colors.textInverse, fontFamily: t.fonts.display, fontSize: 12 }}>
-          {latched ? 'CLEAR' : 'STOP'}
-        </Text>
+      <View style={[{ width: t.sizes.estop, height: t.sizes.estop, borderRadius: t.sizes.estop / 2, backgroundColor: bg, alignItems: 'center', justifyContent: 'center', borderWidth: 4, borderColor: t.colors.surface }, t.shadows.float]}>
+        {latched ? <Play size={26} weight="fill" color="#FFFFFF" /> : <Octagon size={28} weight="fill" color="#FFFFFF" />}
       </View>
+      <Text variant="label" color="textMuted">
+        {latched ? 'Clear' : 'Stop'}
+      </Text>
     </Pressable>
   );
 }

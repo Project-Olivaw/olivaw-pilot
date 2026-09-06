@@ -1,17 +1,9 @@
-import {
-  JetBrainsMono_500Medium,
-  useFonts as useJetBrains,
-} from '@expo-google-fonts/jetbrains-mono';
-import {
-  SpaceGrotesk_400Regular,
-  SpaceGrotesk_500Medium,
-  SpaceGrotesk_700Bold,
-  useFonts as useSpaceGrotesk,
-} from '@expo-google-fonts/space-grotesk';
+import { Geist_400Regular, Geist_500Medium, Geist_600SemiBold, useFonts as useGeist } from '@expo-google-fonts/geist';
+import { GeistMono_500Medium, useFonts as useGeistMono } from '@expo-google-fonts/geist-mono';
 
 /** Loads the families named in `theme.fonts`. */
 export function useAppFonts(): [boolean, Error | null] {
-  const [a, ea] = useSpaceGrotesk({ SpaceGrotesk_400Regular, SpaceGrotesk_500Medium, SpaceGrotesk_700Bold });
-  const [b, eb] = useJetBrains({ JetBrainsMono_500Medium });
+  const [a, ea] = useGeist({ Geist_400Regular, Geist_500Medium, Geist_600SemiBold });
+  const [b, eb] = useGeistMono({ GeistMono_500Medium });
   return [a && b, ea ?? eb ?? null];
 }

@@ -16,22 +16,10 @@ export function SpeedLimiter({ value, onChange }: { value: number; onChange: (v:
           {Math.round(value * 100)}%
         </Text>
       </View>
-      <View style={{ flexDirection: 'row', gap: t.spacing.xs }}>
+      <View style={{ flexDirection: 'row', gap: 4 }}>
         {STEPS.map((s) => {
           const on = s <= value + 1e-6;
-          return (
-            <Pressable
-              key={s}
-              onPress={() => onChange(s)}
-              style={{
-                flex: 1,
-                height: 30,
-                borderRadius: t.radii.sm,
-                backgroundColor: on ? t.colors.accent : t.colors.surfaceAlt,
-                opacity: on ? 0.55 + 0.45 * s : 1,
-              }}
-            />
-          );
+          return <Pressable key={s} accessibilityLabel={`${Math.round(s * 100)} percent`} onPress={() => onChange(s)} style={{ flex: 1, height: 28, borderRadius: 6, backgroundColor: on ? t.colors.accent : t.colors.surfaceAlt, borderWidth: t.sizes.line, borderColor: on ? t.colors.accent : t.colors.border, opacity: on ? 0.6 + 0.4 * s : 1 }} />;
         })}
       </View>
     </View>

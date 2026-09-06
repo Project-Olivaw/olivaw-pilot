@@ -2,6 +2,7 @@
 
 import { router } from 'expo-router';
 import { useKeepAwake } from 'expo-keep-awake';
+import { CaretLeft, GameController, Scan, SquaresFour } from 'phosphor-react-native';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Pressable, View } from 'react-native';
 
@@ -18,7 +19,8 @@ import { BatteryPill } from '@/features/telemetry/components/BatteryPill';
 import { LinkPill } from '@/features/telemetry/components/LinkPill';
 import { TelemetryStrip } from '@/features/telemetry/components/TelemetryStrip';
 import { FLAG, hasFlag } from '@/features/telemetry/logic/decode';
-import { Pill } from '@/ui/Pill';
+import { Chip } from '@/ui/Chip';
+import { DotGrid } from '@/ui/DotGrid';
 import { Screen } from '@/ui/Screen';
 import { Text } from '@/ui/Text';
 import { useTheme } from '@/ui/ThemeProvider';
@@ -40,7 +42,6 @@ export default function Drive() {
 
   useKeepAwake();
 
-  // Latest intent from the control, read by the send loop.
   const wanted = useRef<DriveCommand>({ left: 0, right: 0 });
   const [shown, setShown] = useState<DriveCommand>({ left: 0, right: 0 });
   const onStick = useCallback(
@@ -58,7 +59,7 @@ export default function Drive() {
     [settings.speedLimit],
   );
 
-  // The send loop: fixed rate while connected + foregrounded; silence lets the watchdog stop the car.
+  // Fixed-rate send loop while connected + foregrounded; silence lets the watchdog stop the car.
   useEffect(() => {
     if (!connected) return;
     let state: SendState = initialSendState;
@@ -87,14 +88,15 @@ export default function Drive() {
     if (link.state === 'disconnected' || link.state === 'error') router.back();
   }, [link.state]);
 
-  const controlSize = settings.controlMode === 'joystick' ? t.sizes.joystick : t.sizes.dpad;
+  const joystick = settings.controlMode === 'joystick';
 
   return (
     <Screen scroll={false}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-        <Pressable onPress={() => void disconnect()} hitSlop={12}>
-          <Text variant="body" color="textMuted">
-            ‹ Garage
+        <Pressable onPress={() => void disconnect()} hitSlop={12} accessibilityLabel="Back to garage" style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }}>
+          <CaretLeft size={18} color={t.colors.textMuted} weight="bold" />
+          <Text variant="bodyStrong" color="textMuted">
+            Garage
           </Text>
         </Pressable>
         <View style={{ flexDirection: 'row', gap: t.spacing.sm }}>
@@ -103,23 +105,20 @@ export default function Drive() {
         </View>
       </View>
 
-      <View style={{ alignItems: 'center', marginTop: -t.spacing.sm }}>
-        <CarHero left={shown.left} right={shown.right} size={150} />
-        <View style={{ flexDirection: 'row', gap: t.spacing.sm }}>
-          <Pill tone={telemetry?.lidar === 'up' ? 'good' : 'neutral'}>lidar {telemetry?.lidar ?? '—'}</Pill>
-          <Pill tone={telemetry?.wifi === 'up' ? 'good' : 'neutral'}>wifi {telemetry?.wifi ?? '—'}</Pill>
-          <Pill tone={telemetry?.mqtt === 'up' ? 'good' : 'neutral'}>mqtt {telemetry?.mqtt ?? '—'}</Pill>
+      <View style={{ height: 150, alignItems: 'center', justifyContent: 'center', borderRadius: t.radii.panel, overflow: 'hidden', borderWidth: t.sizes.line, borderColor: t.colors.border, backgroundColor: t.colors.surface }}>
+        <DotGrid height={150} />
+        <CarHero left={shown.left} right={shown.right} size={130} live={connected} />
+        <View style={{ position: 'absolute', right: t.spacing.md, top: t.spacing.md, gap: 6, alignItems: 'flex-end' }}>
+          <Chip tone={telemetry?.lidar === 'up' ? 'accent' : 'neutral'}>{`Lidar ${telemetry?.lidar ?? 'n/a'}`}</Chip>
+          <Chip tone={telemetry?.wifi === 'up' ? 'good' : 'neutral'}>{`Wi-Fi ${telemetry?.wifi ?? 'n/a'}`}</Chip>
+          <Chip tone={telemetry?.mqtt === 'up' ? 'good' : 'neutral'}>{`MQTT ${telemetry?.mqtt ?? 'n/a'}`}</Chip>
         </View>
       </View>
 
       <TelemetryStrip t={telemetry} />
 
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-        {settings.controlMode === 'joystick' ? (
-          <Joystick size={controlSize} disabled={!connected || latched} onChange={onStick} />
-        ) : (
-          <DPad size={controlSize} disabled={!connected || latched} onChange={onDpad} />
-        )}
+        {joystick ? <Joystick size={t.sizes.joystick} disabled={!connected || latched} onChange={onStick} /> : <DPad size={t.sizes.dpad} disabled={!connected || latched} onChange={onDpad} />}
       </View>
 
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: t.spacing.lg }}>
@@ -129,13 +128,15 @@ export default function Drive() {
         <EStopButton latched={latched} onPress={latched ? clear : estop} />
       </View>
 
-      <View style={{ flexDirection: 'row', gap: t.spacing.sm, justifyContent: 'space-between' }}>
-        <Pressable onPress={() => update({ controlMode: settings.controlMode === 'joystick' ? 'dpad' : 'joystick' })}>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+        <Pressable onPress={() => update({ controlMode: joystick ? 'dpad' : 'joystick' })} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }} accessibilityLabel="Switch control mode">
+          {joystick ? <SquaresFour size={16} color={t.colors.textMuted} /> : <GameController size={16} color={t.colors.textMuted} />}
           <Text variant="bodySmall" color="textMuted">
-            {settings.controlMode === 'joystick' ? 'Switch to D-pad' : 'Switch to joystick'}
+            {joystick ? 'Use D-pad' : 'Use joystick'}
           </Text>
         </Pressable>
-        <Pressable onPress={() => lidar(!lidarOn)}>
+        <Pressable onPress={() => lidar(!lidarOn)} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }} accessibilityLabel="Toggle lidar">
+          <Scan size={16} color={t.colors.accent} />
           <Text variant="bodySmall" color="accent">
             {lidarOn ? 'Stop lidar' : 'Start lidar'}
           </Text>
