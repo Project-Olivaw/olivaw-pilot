@@ -17,7 +17,8 @@
         "ITSAppUsesNonExemptEncryption": false,
         "CFBundleDisplayName": "Olivaw Pilot",
         "LSApplicationCategoryType": "public.app-category.utilities"
-      }
+      },
+      "appleTeamId": "RUCL895JKR"
     },
     "android": {
       "package": "com.projectolivaw.pilot",
@@ -49,7 +50,9 @@
         "react-native-ble-plx",
         {
           "isBackgroundEnabled": false,
-          "modes": ["central"],
+          "modes": [
+            "central"
+          ],
           "bluetoothAlwaysPermission": "Olivaw Pilot uses Bluetooth to drive your car and read its battery."
         }
       ]
